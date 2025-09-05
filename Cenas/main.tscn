@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3 uid="uid://cxf5hj2u0yh2w"]
+
+[ext_resource type="Script" uid="uid://com5e0w45voak" path="res://Cenas/main.gd" id="1_x6di6"]
+[ext_resource type="Texture2D" uid="uid://b7yvmvel0yv8y" path="res://Material Freeway/wallpaperfreeway.png" id="2_btbr3"]
+[ext_resource type="PackedScene" uid="uid://rkn2hp0aydjr" path="res://Cenas/linha_chegada.tscn" id="3_jjrtw"]
+[ext_resource type="PackedScene" uid="uid://bwc7slb2d75xe" path="res://Cenas/player.tscn" id="4_7yi6i"]
+[ext_resource type="PackedScene" uid="uid://bm7d4tcln8oup" path="res://Cenas/hud.tscn" id="5_irhh0"]
+[ext_resource type="AudioStream" uid="uid://b6pjcu3mntmma" path="res://Material Freeway/sons/tema.wav" id="6_me8gh"]
+[ext_resource type="AudioStream" uid="uid://be33jboj3avpq" path="res://Material Freeway/sons/ponto.wav" id="7_330ga"]
+[ext_resource type="AudioStream" uid="uid://deftldi60j4no" path="res://Material Freeway/sons/ganhou.wav" id="8_3ea3k"]
+
+[node name="main" type="Node"]
+script = ExtResource("1_x6di6")
+
+[node name="pista" type="Sprite2D" parent="."]
+texture = ExtResource("2_btbr3")
+centered = false
+
+[node name="linhaChegada" parent="." instance=ExtResource("3_jjrtw")]
+position = Vector2(640, 64)
+collision_layer = 2
+
+[node name="Player" parent="." instance=ExtResource("4_7yi6i")]
+collision_mask = 6
+
+[node name="Hud" parent="." instance=ExtResource("5_irhh0")]
+
+[node name="TimerCarrosFast" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="TimerCarrosSlow" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-4, -11)
+stream = ExtResource("6_me8gh")
+
+[node name="AudoPonto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_330ga")
+
+[node name="AudioVitoria" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_3ea3k")
+
+[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[connection signal="reinicia" from="Hud" to="." method="_on_hud_reinicia"]
+[connection signal="timeout" from="TimerCarrosFast" to="." method="_on_timer_carros_fast_timeout"]
+[connection signal="timeout" from="TimerCarrosSlow" to="." method="_on_timer_carros_slow_timeout"]

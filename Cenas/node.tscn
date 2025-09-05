@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://c1ehxalhhgn5s"]
+
+[ext_resource type="Texture2D" uid="uid://b7yvmvel0yv8y" path="res://Material Freeway/wallpaperfreeway.png" id="1_kan5x"]
+[ext_resource type="Script" uid="uid://com5e0w45voak" path="res://Cenas/main.gd" id="1_mkv2d"]
+[ext_resource type="PackedScene" uid="uid://rkn2hp0aydjr" path="res://Cenas/linha_chegada.tscn" id="2_rvm44"]
+[ext_resource type="PackedScene" uid="uid://bwc7slb2d75xe" path="res://Cenas/player.tscn" id="3_rvm44"]
+[ext_resource type="PackedScene" uid="uid://bm7d4tcln8oup" path="res://Cenas/hud.tscn" id="4_8jt8f"]
+[ext_resource type="AudioStream" uid="uid://b6pjcu3mntmma" path="res://Material Freeway/sons/tema.wav" id="5_leew0"]
+[ext_resource type="AudioStream" uid="uid://be33jboj3avpq" path="res://Material Freeway/sons/ponto.wav" id="6_mkv2d"]
+[ext_resource type="AudioStream" uid="uid://deftldi60j4no" path="res://Material Freeway/sons/ganhou.wav" id="7_jm18b"]
+
+[node name="main" type="Node"]
+script = ExtResource("1_mkv2d")
+
+[node name="pista" type="Sprite2D" parent="."]
+texture = ExtResource("1_kan5x")
+centered = false
+
+[node name="linhaChegada" parent="." instance=ExtResource("2_rvm44")]
+position = Vector2(640, 64)
+
+[node name="Player" parent="." instance=ExtResource("3_rvm44")]
+
+[node name="Hud" parent="." instance=ExtResource("4_8jt8f")]
+
+[node name="TimerCarrosFast" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="TimerCarrosSlow" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="AudioTema" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-4, -11)
+stream = ExtResource("5_leew0")
+
+[node name="AudoPonto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_mkv2d")
+
+[node name="AudioVitoria" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_jm18b")
